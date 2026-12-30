@@ -11,7 +11,7 @@ useEffect(() => {
   const checkSession = async () => {
     try {
       const response = await fetch(
-        'http://localhost:8081/api/auth/me',
+       `${API_BASE_URL}/api/auth/me`,
         {
           credentials: 'include',
         }
@@ -32,7 +32,8 @@ useEffect(() => {
 }, []);
   const handleLogout = async () => {
   try {
-    await fetch('${API_BASE_URL}/api/auth/logout', {
+    await fetch(`${API_BASE_URL}/api/auth/logout`, {
+  credentials: 'include',
       method: 'POST',
       credentials: 'include',
     });
@@ -72,7 +73,9 @@ const averageFileSize = documents.length > 0
 
   const fetchDocuments = async () => {
     try {
-      const response = await fetch('/api/documents')
+     const response = await fetch(`${API_BASE_URL}/api/documents`, {
+  credentials: 'include'
+})
       if (!response.ok) throw new Error('Unable to load documents')
 
       const data = await response.json()
@@ -185,7 +188,7 @@ const handleClearChatHistory = async () => {
   if (!confirmed) return
 
   try {
-    const response = await fetch('/api/chat/history', {
+    const response = await fetch(`${API_BASE_URL}/api/chat/history`, {
       method: 'DELETE',
     })
 
@@ -206,7 +209,9 @@ const handleViewDocument = async (id) => {
   setError('')
 
   try {
-    const response = await fetch(`/api/documents/${id}`)
+    const response = await fetch(`${API_BASE_URL}/api/documents/${id}`, {
+  credentials: 'include'
+})
 
     if (!response.ok) {
       throw new Error('Unable to load document.')
@@ -232,7 +237,7 @@ if (chatLoading) return
   setChatError('')
 
   try {
-    const response = await fetch('/api/chat/ask', {
+   const response = await fetch(`${API_BASE_URL}/api/chat/ask`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
@@ -260,7 +265,9 @@ const fetchChatHistory = async () => {
   setHistoryLoading(true)
 
   try {
-    const response = await fetch('/api/chat/history')
+    const response = await fetch(`${API_BASE_URL}/api/chat/history`, {
+  credentials: 'include'
+})
 
     if (!response.ok) {
       throw new Error('Unable to load chat history')
@@ -637,7 +644,7 @@ if (!user) {
   </button>
   
    <a
-  href={`/api/documents/${doc.id}/download`}
+ href={`${API_BASE_URL}/api/documents/${doc.id}/download`}
   className="text-sm text-green-400 hover:text-green-300 font-semibold"
   download
    >
