@@ -1,4 +1,5 @@
 import { useState } from 'react';
+const API_BASE_URL = import.meta.env.VITE_API_URL || "http://localhost:8081";
 
 function Auth({ onLogin }) {
   const [isRegister, setIsRegister] = useState(false);
@@ -17,7 +18,7 @@ function Auth({ onLogin }) {
       const endpoint = isRegister ? 'register' : 'login';
 
       const response = await fetch(
-        `http://localhost:8081/api/auth/${endpoint}`,
+        `${API_BASE_URL}/api/auth/${endpoint}`,
         {
           method: 'POST',
           credentials: 'include',

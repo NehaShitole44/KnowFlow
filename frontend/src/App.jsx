@@ -1,6 +1,7 @@
 
 import { useEffect, useState } from 'react'
 import Auth from './Auth';
+const API_BASE_URL = import.meta.env.VITE_API_URL || "${API_BASE_URL}";
 
 function App() {
   const [user, setUser] = useState(null);
@@ -31,7 +32,7 @@ useEffect(() => {
 }, []);
   const handleLogout = async () => {
   try {
-    await fetch('http://localhost:8081/api/auth/logout', {
+    await fetch('${API_BASE_URL}/api/auth/logout', {
       method: 'POST',
       credentials: 'include',
     });
