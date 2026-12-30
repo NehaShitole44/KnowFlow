@@ -113,7 +113,8 @@ const handleUpload = async (event) => {
     await new Promise((resolve, reject) => {
       const xhr = new XMLHttpRequest()
 
-      xhr.open('POST', '/api/documents/upload')
+      xhr.open('POST', `${API_BASE_URL}/api/documents/upload`)
+xhr.withCredentials = true
 
       xhr.upload.onprogress = (event) => {
         if (event.lengthComputable) {
