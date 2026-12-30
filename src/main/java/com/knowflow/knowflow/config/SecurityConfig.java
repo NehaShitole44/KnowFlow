@@ -30,7 +30,10 @@ public class SecurityConfig {
 
         CorsConfiguration config = new CorsConfiguration();
 
-        config.setAllowedOrigins(List.of("http://localhost:5173"));
+       config.setAllowedOrigins(List.of(
+    "http://localhost:5173",
+    "https://know-flow-anpqll1wt-know-flow1.vercel.app"
+));
         config.setAllowedMethods(
                 List.of("GET", "POST", "PUT", "DELETE", "OPTIONS")
         );
