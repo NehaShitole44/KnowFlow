@@ -32,7 +32,8 @@ public class SecurityConfig {
 
        config.setAllowedOrigins(List.of(
     "http://localhost:5173",
-    "https://know-flow-anpqll1wt-know-flow1.vercel.app"
+    "https://know-flow-anpqll1wt-know-flow1.vercel.app",
+    "https://know-flow-a3ngu7rzk-know-flow1.vercel.app"
 ));
         config.setAllowedMethods(
                 List.of("GET", "POST", "PUT", "DELETE", "OPTIONS")
