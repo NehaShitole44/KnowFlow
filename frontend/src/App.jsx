@@ -30,19 +30,22 @@ useEffect(() => {
 
   checkSession();
 }, []);
-  const handleLogout = async () => {
+  
+const handleLogout = async () => {
   try {
     await fetch(`${API_BASE_URL}/api/auth/logout`, {
-  credentials: 'include',
       method: 'POST',
       credentials: 'include',
     });
-
-    setUser(null);
   } catch (error) {
     console.error('Logout failed:', error);
+  } finally {
+    setUser(null);
+    setDocuments([]);
+    setChatHistory([]);
   }
 };
+
   const [documents, setDocuments] = useState([])
   const [searchTerm, setSearchTerm] = useState('')
   const [sortOrder, setSortOrder] = useState('newest')
