@@ -7,7 +7,7 @@ The application extracts text from PDFs, generates embeddings, retrieves relevan
 ## Live Demo
 
 - **Frontend:** https://know-flow-a3ngu7rzk-know-flow1.vercel.app/
-- **Backend:** https://knowflow-ymqe.onrender.com
+- **Backend:** [https://knowflow-ymqe.onrender.com](https://knowflow-ymqe.onrender.com/api/health)
 
 ## Features
 
