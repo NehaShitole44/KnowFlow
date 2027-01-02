@@ -97,21 +97,23 @@ const averageFileSize = documents.length > 0
     setLoading(false);
   }
 };
- useEffect(() => {
-  if (user) {
+useEffect(() => {
+  if (!user) {
     setDocuments([]);
     setChatHistory([]);
     setSelectedDocument(null);
-    setLoading(true);
-
-    fetchDocuments();
-    fetchChatHistory();
-  } else {
-    setDocuments([]);
-    setChatHistory([]);
-    setSelectedDocument(null);
+    setLoading(false);
+    return;
   }
-}, [user]);
+
+  setDocuments([]);
+  setChatHistory([]);
+  setSelectedDocument(null);
+  setLoading(true);
+
+  fetchDocuments();
+  fetchChatHistory();
+}, [user?.id]);
 
   
 const handleUpload = async (event) => {
@@ -284,25 +286,28 @@ if (chatLoading) return
 }
 
 const fetchChatHistory = async () => {
-  setHistoryLoading(true)
+  setChatHistory([]);
+  setHistoryLoading(true);
 
   try {
-    const response = await fetch(`${API_BASE_URL}/api/chat/history`, {
-  credentials: 'include'
-})
+    const response = await fetch(
+      `${API_BASE_URL}/api/chat/history`,
+      { credentials: 'include' }
+    );
 
     if (!response.ok) {
-      throw new Error('Unable to load chat history')
+      throw new Error('Unable to load chat history');
     }
 
-    const data = await response.json()
-    setChatHistory(data)
+    const data = await response.json();
+    setChatHistory(data);
   } catch (err) {
-    console.error(err.message)
+    setChatHistory([]);
+    console.error(err.message);
   } finally {
-    setHistoryLoading(false)
+    setHistoryLoading(false);
   }
-}
+};
 if (checkingSession) {
   return (
     <div className="min-h-screen flex items-center justify-center bg-slate-950 text-white">
@@ -312,7 +317,18 @@ if (checkingSession) {
 }
 
 if (!user) {
-  return <Auth onLogin={setUser} />;
+  return (
+    <Auth
+      onLogin={(userData) => {
+        setDocuments([]);
+        setChatHistory([]);
+        setSelectedDocument(null);
+        setError('');
+        setLoading(true);
+        setUser(userData);
+      }}
+    />
+  );
 }
   return (
     <div className={`min-h-screen flex ${
