@@ -34,11 +34,21 @@ function Auth({ onLogin }) {
         }
       );
 
-      const data = await response.json();
+      const responseText = await response.text();
 
-      if (!response.ok) {
-        throw new Error(data.message || 'Something went wrong!');
-      }
+let data = {};
+
+try {
+  data = responseText ? JSON.parse(responseText) : {};
+} catch {
+  data = {};
+}
+
+if (!response.ok) {
+  throw new Error(
+    data.message || `Login failed! Status: ${response.status}`
+  );
+}
 
       if (isRegister) {
         setIsRegister(false);

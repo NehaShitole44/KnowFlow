@@ -75,26 +75,43 @@ const averageFileSize = documents.length > 0
   : '0.00'
 
   const fetchDocuments = async () => {
-    try {
-     const response = await fetch(`${API_BASE_URL}/api/documents`, {
-  credentials: 'include'
-})
-      if (!response.ok) throw new Error('Unable to load documents')
+  setDocuments([]);
 
-      const data = await response.json()
-      setDocuments(data)
-      setError('')
-    } catch {
-      setError('Unable to connect to the backend.')
-    } finally {
-      setLoading(false)
+  try {
+    const response = await fetch(`${API_BASE_URL}/api/documents`, {
+      credentials: 'include'
+    });
+
+    if (!response.ok) {
+      throw new Error('Unable to load documents');
     }
-  }
 
+    const data = await response.json();
+    setDocuments(data);
+    setError('');
+  } catch (error) {
+    setDocuments([]);
+    setError('Unable to connect to the backend.');
+    console.error('Fetch documents failed:', error);
+  } finally {
+    setLoading(false);
+  }
+};
  useEffect(() => {
-  fetchDocuments()
-  fetchChatHistory()
-}, [])
+  if (user) {
+    setDocuments([]);
+    setChatHistory([]);
+    setSelectedDocument(null);
+    setLoading(true);
+
+    fetchDocuments();
+    fetchChatHistory();
+  } else {
+    setDocuments([]);
+    setChatHistory([]);
+    setSelectedDocument(null);
+  }
+}, [user]);
 
   
 const handleUpload = async (event) => {
