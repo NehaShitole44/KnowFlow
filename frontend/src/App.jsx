@@ -98,21 +98,63 @@ const averageFileSize = documents.length > 0
   }
 };
 useEffect(() => {
-  if (!user) {
+  let cancelled = false;
+
+  const loadUserData = async () => {
+    if (!user?.id) {
+      setDocuments([]);
+      setChatHistory([]);
+      setSelectedDocument(null);
+      setLoading(false);
+      return;
+    }
+
     setDocuments([]);
     setChatHistory([]);
     setSelectedDocument(null);
-    setLoading(false);
-    return;
-  }
+    setLoading(true);
 
-  setDocuments([]);
-  setChatHistory([]);
-  setSelectedDocument(null);
-  setLoading(true);
+    try {
+      const [docsResponse, historyResponse] = await Promise.all([
+        fetch(`${API_BASE_URL}/api/documents`, {
+          credentials: 'include'
+        }),
+        fetch(`${API_BASE_URL}/api/chat/history`, {
+          credentials: 'include'
+        })
+      ]);
 
-  fetchDocuments();
-  fetchChatHistory();
+      if (!docsResponse.ok || !historyResponse.ok) {
+        throw new Error('Unable to load account data');
+      }
+
+      const [docs, history] = await Promise.all([
+        docsResponse.json(),
+        historyResponse.json()
+      ]);
+
+      if (!cancelled) {
+        setDocuments(docs);
+        setChatHistory(history);
+      }
+    } catch (error) {
+      if (!cancelled) {
+        setDocuments([]);
+        setChatHistory([]);
+        console.error(error);
+      }
+    } finally {
+      if (!cancelled) {
+        setLoading(false);
+      }
+    }
+  };
+
+  loadUserData();
+
+  return () => {
+    cancelled = true;
+  };
 }, [user?.id]);
 
   
